@@ -1,4 +1,4 @@
-package com.example;
+package com.example.client;
 
 import com.example.xray.XrayClient;
 import net.fabricmc.api.ClientModInitializer;
