@@ -3,7 +3,6 @@ package com.example.mixin.client;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.example.xray.XrayState;
@@ -46,19 +45,22 @@ public abstract class XrayBrightnessMixin {
         }
     }
 
-    @ModifyVariable(
+    @Inject(
             method = "prepareQuadFlat",
-            at = @At("HEAD"),
-            argsOnly = true,
-            ordinal = 0,
+            at = @At("TAIL"),
             require = 0
     )
-    private int xray$fullBrightSelectedBlocks(int lightCoords, BlockAndTintGetter level,
-            BlockState state, BlockPos pos, int originalLightCoords,
-            BakedQuad quad, QuadInstance outputInstance) {
+    private void xray$fullBrightSelectedBlocks(
+            BlockAndTintGetter level,
+            BlockState state,
+            BlockPos pos,
+            int lightCoords,
+            BakedQuad quad,
+            QuadInstance outputInstance,
+            CallbackInfo ci
+    ) {
         if (XrayState.enabled && XrayState.isSelected(state)) {
-            return XRAY_FULL_BRIGHT;
+            outputInstance.setLightCoords(XRAY_FULL_BRIGHT);
         }
-        return lightCoords;
     }
 }
