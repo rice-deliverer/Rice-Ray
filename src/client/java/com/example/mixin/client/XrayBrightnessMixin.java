@@ -9,12 +9,12 @@ import com.example.xray.XrayState;
 import com.mojang.blaze3d.vertex.QuadInstance;
 
 import net.minecraft.client.renderer.block.BlockModelLighter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
-@Mixin(BlockModelLighter.class)
+@Mixin(value = BlockModelLighter.class, remap = false)
 public abstract class XrayBrightnessMixin {
     private static final int XRAY_FULL_BRIGHT = 0x00F000F0;
 
@@ -22,7 +22,8 @@ public abstract class XrayBrightnessMixin {
             method = "prepareQuadAmbientOcclusion",
             at = @At("HEAD"),
             cancellable = true,
-            require = 0
+            require = 0,
+            remap = false
     )
     private void xray$removeAmbientOcclusion(
             BlockAndTintGetter level,
@@ -41,6 +42,7 @@ public abstract class XrayBrightnessMixin {
                     quad,
                     outputInstance
             );
+            outputInstance.setLightCoords(XRAY_FULL_BRIGHT);
             ci.cancel();
         }
     }
@@ -48,7 +50,8 @@ public abstract class XrayBrightnessMixin {
     @Inject(
             method = "prepareQuadFlat",
             at = @At("TAIL"),
-            require = 0
+            require = 0,
+            remap = false
     )
     private void xray$fullBrightSelectedBlocks(
             BlockAndTintGetter level,
