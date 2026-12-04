@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 @Mixin(value = BlockModelLighter.class, remap = false)
 public abstract class XrayBrightnessMixin {
     private static final int XRAY_FULL_BRIGHT = 0x00F000F0;
+    private static final int XRAY_WHITE_COLOR = 0xFFFFFFFF;
 
     @Inject(
             method = "prepareQuadAmbientOcclusion",
@@ -43,6 +44,7 @@ public abstract class XrayBrightnessMixin {
                     outputInstance
             );
             outputInstance.setLightCoords(XRAY_FULL_BRIGHT);
+            outputInstance.setColor(XRAY_WHITE_COLOR);
             ci.cancel();
         }
     }
@@ -64,6 +66,7 @@ public abstract class XrayBrightnessMixin {
     ) {
         if (XrayState.enabled && XrayState.isSelected(state)) {
             outputInstance.setLightCoords(XRAY_FULL_BRIGHT);
+            outputInstance.setColor(XRAY_WHITE_COLOR);
         }
     }
 }
