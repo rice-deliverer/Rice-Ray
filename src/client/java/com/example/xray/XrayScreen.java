@@ -3,7 +3,6 @@ package com.example.xray;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -203,17 +202,7 @@ public class XrayScreen extends Screen {
     }
 
     private static Component label(XrayState.Entry entry) {
-        boolean on = XrayState.has(entry.id());
-        Component name = Component.literal(entry.name());
-
-        if (on) {
-            return name.withStyle(
-                    ChatFormatting.GREEN,
-                    ChatFormatting.BOLD
-            );
-        }
-
-        return name.withStyle(ChatFormatting.GRAY);
+        return Component.literal(entry.name());
     }
 
     @Override
